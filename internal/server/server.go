@@ -16,8 +16,10 @@ func Run() {
     }))
 
     r.GET("/health",   func(c *gin.Context) { c.JSON(200, gin.H{"status": "ok"}) })
-    r.GET("/document", handlers.GetDocument)
-    r.POST("/document", handlers.UpdateDocument)
+	r.POST("/documents",     handlers.CreateDocument)  // create new doc → returns id
+	r.GET("/documents/:id",  handlers.GetDocument)
+	r.POST("/documents/:id", handlers.UpdateDocument)
+
 
     r.Run(":8080")
 }
